@@ -1,0 +1,30 @@
+# Python 実行時生成物
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# 仮想環境(リポジトリには含めない。任意の場所に各自作成する)
+.venv/
+venv/
+
+# テスト・ツールのキャッシュ
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 監査ログ・実行履歴
+logs/
+audit.jsonl
+
+# MCP が実行時に生成する一時ファイル(通常は自動削除される)
+_mcp_run_*
+_mcp_probe_*
+
+# ローカル設定(config.json.example から各自作成する)
+config.json
+
+# エージェント/MCPクライアントのローカル設定(マシン固有パスを含むため公開しない)
+.bob/
+.mcp.json

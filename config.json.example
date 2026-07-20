@@ -1,0 +1,29 @@
+{
+  "_comment_usage": "config.json は【任意】。無くても既定値(stats.exe 自動検出 + allowed_directories=['${workspace}'] + audit_log=~/.spss-stats-mcp/logs/audit.jsonl)で起動する。カスタマイズしたい場合にこのファイルを config.json という名前でコピーする。探索順: ①環境変数 SPSS_STATS_MCP_CONFIG ②サーバーの cwd ③リポジトリ直下 ④~/.spss-stats-mcp/config.json。パス系の値は先頭の ~ がホームディレクトリに展開される",
+
+  "_comment_executable": "Desktop版 IBM SPSS Statistics の stats.exe のフルパス(任意)。未指定なら標準インストール場所(C:\\Program Files\\IBM\\SPSS Statistics\\stats.exe など)から自動検出する。複数バージョンから固定したい場合や非標準の場所の場合のみ指定する。環境変数 SPSS_STATS_MCP_EXECUTABLE でも上書き可(こちらが優先)。例: \"executable\": \"C:\\\\Program Files\\\\IBM\\\\SPSS Statistics\\\\stats.exe\"",
+
+  "_comment_dirs": "AIが読み書きできる範囲(任意。既定は '${workspace}')。'${workspace}' は起動時にエージェントのワークスペース(環境変数 SPSS_MCP_WORKSPACE、無ければサーバー起動時のカレントディレクトリ)に解決される(推奨)。IBM Bob 等 cwd の扱いが不定なクライアントでは SPSS_MCP_WORKSPACE を明示すると安定する。固定パスも指定可。C:\\・ホームディレクトリ・システム領域は起動時に拒否される。一時 .sps/.spj/.spv・出力もこの配下にのみ作られる",
+  "allowed_directories": ["${workspace}"],
+
+  "default_output_type": "text",
+  "allowed_output_types": ["text", "html"],
+  "timeout_seconds": 300,
+  "max_timeout_seconds": 1800,
+  "max_output_chars": 50000,
+
+  "_comment_audit_log": "監査ログ(JSONL)の出力先。'~' や '${workspace}' が使える。相対パスは config.json のあるフォルダ基準。ワークスペース外(既定の ~/.spss-stats-mcp 配下)に置くと、エージェント自身がログを書き換えられないため監査として堅い。null にすると記録しない。親フォルダは起動時に自動作成される",
+  "audit_log": "~/.spss-stats-mcp/logs/audit.jsonl",
+
+  "_comment_env": "SPSS実行プロセスに渡す追加環境変数。値に {env:VAR名} と書くとサーバー側の環境変数から解決。パスワード類は必ずこの形式で",
+  "env": {},
+
+  "_comment_spj_template": "任意。MCPが自動生成する一時 .spj XMLを上書きしたい場合に指定(お使いのSPSSバージョンで組み込み既定が動かない場合のみ)。プレースホルダー: {syntax_file} {viewer_file} {output_file} {output_dir} {output_format}。<output> は使い捨ての {viewer_file} を指すこと(実出力は OMS が {output_file} に書き出す)",
+
+  "safety": {
+    "allow_begin_program": false,
+    "blocked_commands_extra": {},
+    "unblocked_commands": [],
+    "max_syntax_bytes": 1000000
+  }
+}
