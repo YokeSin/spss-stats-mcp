@@ -28,7 +28,7 @@ MCP サーバーです。
 | シンタックス仕様・コマンドリファレンスの確認 | IBM Documentation 検索 MCP |
 | 分析手法の選択・実行支援・結果解釈 | エージェントの Skills |
 
-> 「IBM Documentation 検索 MCP」の実装例: [hkwd/ibm-docs-mcp](https://github.com/hkwd/ibm-docs-mcp)
+> IBM Documentation 検索 MCP: [hkwd/ibm-docs-mcp](https://github.com/hkwd/ibm-docs-mcp)
 > (IBM 製品ドキュメントを検索・参照する MCP サーバー。本 MCP とは独立しており、無くても動作します)
 
 安全方針は **fail-closed(疑わしきは実行しない)** です。
